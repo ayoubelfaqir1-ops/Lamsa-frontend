@@ -135,6 +135,7 @@ docs/maquettes/   the approved designs
 | `npm test` | Runs the tests, including a full order and a bid |
 | `npm run lint` | Checks the code |
 | `npm run build` | Checks the types and builds the site into `dist/` |
+| `npm run preview` | Opens the built site on http://localhost:4173, with the live API |
 | `npm run api:types` | Rebuilds the types after you replace `openapi/api.json` |
 
 GitHub Actions runs lint, tests and build on every pull request to `main`.
@@ -153,7 +154,7 @@ All `VITE_` values end up in the browser, so never put a secret there. To change
 
 | Setting | What it does |
 | --- | --- |
-| `API_PROXY_TARGET` | The backend behind `npm run dev`, for example `http://localhost:8000` |
+| `API_PROXY_TARGET` | The backend behind `npm run dev` and `npm run preview`, for example `http://localhost:8000` |
 | `VITE_API_URL` | Address of the API |
 | `VITE_STORAGE_URL` | Address of uploaded photos |
 | `VITE_GOOGLE_CLIENT_ID` | Shows "Continue with Google" once set |
