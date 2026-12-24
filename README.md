@@ -10,6 +10,7 @@
 </p>
 
 <p align="center">
+  <a href="https://lamsa-frontend-drab.vercel.app"><b>Live site</b></a> ·
   <a href="#try-it">Try it</a> ·
   <a href="#the-pages">The pages</a> ·
   <a href="#how-it-works">How it works</a> ·
