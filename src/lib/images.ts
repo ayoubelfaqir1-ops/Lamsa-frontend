@@ -9,6 +9,8 @@ const SAMPLES: Record<string, string[]> = {
   'ceramic-bowl-set': ['bowls'],
   'wool-kilim-runner': ['kilim'],
   'woven-leather-pouf': ['pouf'],
+  'traditional-plate': ['plate'],
+  'handwoven-cushion-cover': ['cushion'],
 };
 const STORE_SAMPLES: Record<string, string> = {
   'hassan-pottery': 'potter',
