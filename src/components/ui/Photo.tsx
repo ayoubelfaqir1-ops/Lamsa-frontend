@@ -2,7 +2,7 @@ import { useState, type ImgHTMLAttributes } from 'react';
 import { cx } from '@/lib/cx';
 
 /** A photo on the shop grey. Shows the fingerprint when there is no photo, or when it can't load. */
-export function Photo({ src, alt, className, ...rest }: ImgHTMLAttributes<HTMLImageElement> & { src?: string | null; alt: string }) {
+export function Photo({ src, alt, className, ...rest }: Omit<ImgHTMLAttributes<HTMLImageElement>, 'src'> & { src?: string | null; alt: string }) {
   const [broken, setBroken] = useState<string | null>(null);
   if (!src || broken === src) {
     return (

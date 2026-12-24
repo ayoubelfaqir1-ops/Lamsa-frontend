@@ -16,6 +16,13 @@ const STORE_SAMPLES: Record<string, string> = {
   'atelier-youssef': 'workshop',
 };
 
+const CATEGORY_SAMPLES: Record<string, string> = {
+  ceramics: 'vase',
+  pottery: 'tagine',
+  weaving: 'kilim',
+  leather: 'pouf',
+};
+
 const isSeedPhoto = (url: string) => config.samplePhotos && url.includes('picsum.photos');
 
 /** Uploaded photos come back as "products/images/x.jpg", so they need the storage address in front. */
@@ -35,4 +42,9 @@ export function storePhoto(slug: string, logo: string | null | undefined): strin
     return STORE_SAMPLES[slug] ? sample(STORE_SAMPLES[slug]) : null;
   }
   return logo ? photoUrl(logo) : null;
+}
+
+export function categoryPhoto(slug: string, image: string | null): string | null {
+  if (image) return photoUrl(image);
+  return CATEGORY_SAMPLES[slug] ? sample(CATEGORY_SAMPLES[slug]) : null;
 }
