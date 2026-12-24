@@ -1,6 +1,7 @@
-import { Outlet, ScrollRestoration, useMatches } from 'react-router';
+import { Outlet, useMatches } from 'react-router';
 import { Footer } from './Footer';
 import { Header } from './Header';
+import { ScrollMemory } from './ScrollMemory';
 
 export interface RouteHandle {
   /** The page opens with a full-width video, and the header lies over it. */
@@ -19,7 +20,7 @@ export function RootLayout() {
         <Outlet />
       </main>
       <Footer />
-      <ScrollRestoration />
+      <ScrollMemory />
     </>
   );
 }

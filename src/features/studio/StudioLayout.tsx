@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, NavLink, Outlet, ScrollRestoration, useLocation, useNavigate } from 'react-router';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import { Icon } from '@/components/ui/Icon';
 import { LoadError, Loading } from '@/components/ui/Status';
 import { useAuth, useLogout } from '@/features/auth/queries';
@@ -7,6 +7,7 @@ import { cx } from '@/lib/cx';
 import { ApplicationStatus } from './ApplicationStatus';
 import { useMyStore, useWorkshopOrders } from './queries';
 import { ShopForm } from './ShopForm';
+import { ScrollMemory } from '@/components/layout/ScrollMemory';
 
 const TABS = [
   { to: '/studio', label: 'Overview' },
@@ -44,7 +45,7 @@ export function StudioLayout() {
           )}
         </div>
       </main>
-      <ScrollRestoration />
+      <ScrollMemory />
     </div>
   );
 }
