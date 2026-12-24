@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useEffect, useSyncExternalStore } from 'react';
+import { useSyncExternalStore } from 'react';
 import { api } from '@/api/client';
 import type { Cart, CartItem } from '@/api/types';
 import { useAuth } from '@/features/auth/queries';
@@ -18,13 +18,31 @@ const toLine = (item: CartItem): CartLine => ({
   available: item.is_available,
 });
 
+/** Loads the account's cart. After log in it first moves the visitor's cart in, so pages never see it half moved. */
+async function loadCart(signal: AbortSignal) {
+  const waiting = guestCart.get();
+  if (waiting.length > 0) {
+    // Empty it first, so the same pieces can't be sent twice.
+    guestCart.clear();
+    try {
+      await api('/cart/sync', {
+        method: 'POST',
+        body: { items: waiting.map((line) => ({ product_id: line.productId, quantity: line.quantity })) },
+      });
+    } catch {
+      waiting.forEach(guestCart.add);
+    }
+  }
+  return (await api<{ data: Cart }>('/cart', { signal })).data.items.map(toLine);
+}
+
 /** One cart for the whole app: in the browser for visitors, in the API once signed in. */
 export function useCart() {
   const { isSignedIn } = useAuth();
   const guest = useSyncExternalStore(guestCart.subscribe, guestCart.get);
   const remote = useQuery({
     queryKey: cartKey,
-    queryFn: async ({ signal }) => (await api<{ data: Cart }>('/cart', { signal })).data.items.map(toLine),
+    queryFn: ({ signal }) => loadCart(signal),
     enabled: isSignedIn,
   });
   const lines = isSignedIn ? (remote.data ?? []) : guest;
@@ -61,23 +79,4 @@ export function useChangeCart() {
     },
     onSettled: () => (isSignedIn ? client.invalidateQueries({ queryKey: cartKey }) : undefined),
   });
-}
-
-/** After log in, moves the visitor's cart into the account. Mounted once, in the page shell. */
-export function useGuestCartSync() {
-  const { user } = useAuth();
-  const client = useQueryClient();
-  const userId = user?.id;
-  useEffect(() => {
-    const lines = guestCart.get();
-    if (!userId || lines.length === 0) return;
-    // Empty it first, so the same pieces can't be sent twice.
-    guestCart.clear();
-    api('/cart/sync', {
-      method: 'POST',
-      body: { items: lines.map((line) => ({ product_id: line.productId, quantity: line.quantity })) },
-    })
-      .catch(() => lines.forEach(guestCart.add))
-      .finally(() => client.invalidateQueries({ queryKey: cartKey }));
-  }, [client, userId]);
 }
