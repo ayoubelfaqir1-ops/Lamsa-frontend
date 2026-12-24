@@ -44,18 +44,18 @@ function PieceRow({ product }: { product: OwnProduct }) {
   const problem = toggle.error ?? stock.error;
   return (
     <li className="border-t border-line py-4">
-      <div className="grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-3 md:grid-cols-[auto_2fr_1fr_auto_110px_auto]">
+      <div className="grid grid-cols-[auto_1fr_auto] items-center gap-x-4 gap-y-3 md:grid-cols-[auto_2fr_1fr_auto_110px_auto]">
         <Photo src={productPhotos(product.slug, product.images)[0]} alt="" className="aspect-[4/5] w-14" />
         <div>
           <p className="font-medium">{product.name}</p>
           <p className="text-[0.9375rem] text-mute">{product.category?.name}</p>
         </div>
-        <p className="tabular-nums max-md:col-span-2">{money(product.price)}</p>
+        <p className="tabular-nums">{money(product.price)}</p>
         <div className="max-md:col-span-2">
           <Stepper label={`Stock of ${product.name}`} min={0} max={9999} value={shownStock} disabled={stock.isPending} onChange={(value) => stock.mutate({ product, stock: value })} />
         </div>
-        <div className="max-md:col-span-2"><Tag tone={state.tone}>{state.label}</Tag></div>
-        <div className="flex gap-2 max-md:col-span-2">
+        <div className="max-md:justify-self-end"><Tag tone={state.tone}>{state.label}</Tag></div>
+        <div className="flex gap-2 max-md:col-span-3">
           <Button size="sm" look="secondary" className="min-w-[92px]" disabled={product.status === 'suspended'} busy={toggle.isPending} onClick={() => toggle.mutate(product.id)}>
             {product.is_published ? 'Hide' : 'Show'}
           </Button>
