@@ -6,6 +6,7 @@ import { auctionRoutes } from '@/features/auctions/routes';
 import { authRoutes } from '@/features/auth/routes';
 import { cartRoutes } from '@/features/cart/routes';
 import { catalogRoutes } from '@/features/catalog/routes';
+import { makerRoutes } from '@/features/makers/routes';
 
 export const router = createBrowserRouter([
   {
@@ -18,6 +19,7 @@ export const router = createBrowserRouter([
       ...cartRoutes,
       ...accountRoutes,
       ...authRoutes,
+      ...makerRoutes,
       { path: '*', element: <NotFound /> },
     ],
   },
