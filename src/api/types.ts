@@ -58,7 +58,9 @@ export type OwnProduct = Omit<Schemas['Product'], 'images' | 'price'> & {
   total_units_sold?: Money | null;
 };
 
-export type Auction = Omit<Schemas['AuctionResource'], 'winner' | 'artisan'> & {
+export type Auction = Omit<Schemas['AuctionResource'], 'winner' | 'artisan' | 'store' | 'category'> & {
+  store: Named;
+  category: Named;
   winner: { id: number | null; name: string | null } | null;
   artisan: Schemas['AuctionResource']['artisan'] | null;
 };
