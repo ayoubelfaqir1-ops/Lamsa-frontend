@@ -1,0 +1,77 @@
+@import '@fontsource-variable/outfit';
+@import '@fontsource/kufam/arabic-700.css';
+@import 'tailwindcss';
+
+/* Black and white do the work. Clay (terracotta) is the only accent: timers, counts, errors, saved hearts. */
+@theme {
+  --font-sans: 'Outfit Variable', system-ui, sans-serif;
+  --font-arabic: 'Kufam', 'Outfit Variable', sans-serif;
+
+  --color-ink: #111111;
+  --color-ink-soft: #3a3a3a;
+  --color-clay: #b8441a;
+  --color-mute: #5c5c5c;
+  --color-field: #8c8c8c;
+  --color-line: #dedede;
+  --color-soft: #e6e6e6;
+  --color-photo: #f0f1f2;
+
+  --breakpoint-xs: 30rem;
+  --container-page: 82rem;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-white font-sans text-base text-ink antialiased;
+  }
+  button,
+  select,
+  [role='button'] {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+  ::placeholder {
+    color: #666666;
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Titles: bold capitals. Sizes follow the "Type" page of the design system. */
+@utility title {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+@utility title-page {
+  @apply title text-[1.6875rem] leading-[1.1] md:text-4xl;
+}
+@utility title-section {
+  @apply title text-[1.375rem] leading-[1.12] md:text-[1.75rem];
+}
+@utility reading {
+  @apply text-[1.0625rem] leading-relaxed font-light;
+}
+@utility link-caps {
+  @apply text-[0.9375rem] font-medium tracking-wider uppercase underline underline-offset-[7px] hover:text-mute;
+}
+@utility page-x {
+  @apply px-5 md:px-[clamp(1.25rem,4.45vw,4rem)];
+}
