@@ -7,6 +7,7 @@ import { authRoutes } from '@/features/auth/routes';
 import { cartRoutes } from '@/features/cart/routes';
 import { catalogRoutes } from '@/features/catalog/routes';
 import { makerRoutes } from '@/features/makers/routes';
+import { studioRoutes } from '@/features/studio/routes';
 
 export const router = createBrowserRouter([
   {
@@ -23,4 +24,6 @@ export const router = createBrowserRouter([
       { path: '*', element: <NotFound /> },
     ],
   },
+  // The workshop has its own menu, so it stays outside the shop's header and footer.
+  { errorElement: <ErrorPage />, hydrateFallbackElement: <></>, children: studioRoutes },
 ]);
