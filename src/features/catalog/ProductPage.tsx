@@ -6,6 +6,7 @@ import { Gallery } from '@/components/ui/Gallery';
 import { Crumbs, PageBody, Section } from '@/components/ui/Section';
 import { Stars } from '@/components/ui/Stars';
 import { LoadError, Loading } from '@/components/ui/Status';
+import { AddToCart } from '@/features/cart/AddToCart';
 import { SaveButton } from '@/features/favourites/HeartButton';
 import { money, plural } from '@/lib/format';
 import { productPhotos } from '@/lib/images';
@@ -56,6 +57,7 @@ function Piece({ product }: { product: ProductDetail }) {
             <p className="mt-5 text-2xl font-semibold tabular-nums">{money(product.price)}</p>
             {product.description && <p className="reading mt-4 whitespace-pre-line">{product.description}</p>}
             <div className="mt-6 grid gap-3">
+              <AddToCart product={product} />
               <SaveButton id={product.id} />
             </div>
             <dl className="mt-8 border-b border-line">

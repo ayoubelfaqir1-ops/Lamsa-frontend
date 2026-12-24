@@ -1,4 +1,5 @@
 import { Outlet, ScrollRestoration, useMatches } from 'react-router';
+import { useGuestCartSync } from '@/features/cart/useCart';
 import { Footer } from './Footer';
 import { Header } from './Header';
 
@@ -8,6 +9,7 @@ export interface RouteHandle {
 }
 
 export function RootLayout() {
+  useGuestCartSync();
   const overHero = useMatches().some((match) => (match.handle as RouteHandle | undefined)?.overHero);
   return (
     <>
