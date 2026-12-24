@@ -1,6 +1,7 @@
 import { createBrowserRouter } from 'react-router';
 import { ErrorPage, NotFound } from '@/components/layout/ErrorPage';
 import { RootLayout } from '@/components/layout/RootLayout';
+import { auctionRoutes } from '@/features/auctions/routes';
 import { authRoutes } from '@/features/auth/routes';
 import { catalogRoutes } from '@/features/catalog/routes';
 
@@ -11,6 +12,7 @@ export const router = createBrowserRouter([
     hydrateFallbackElement: <></>,
     children: [
       ...catalogRoutes,
+      ...auctionRoutes,
       ...authRoutes,
       { path: '*', element: <NotFound /> },
     ],
