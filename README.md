@@ -155,6 +155,7 @@ All `VITE_` values end up in the browser, so never put a secret there. To change
 | Setting | What it does |
 | --- | --- |
 | `API_PROXY_TARGET` | The backend behind `npm run dev` and `npm run preview`, for example `http://localhost:8000` |
+| `SITE_URL` | Address of the site, for the picture shown with shared links. Vercel fills it in by itself |
 | `VITE_API_URL` | Address of the API |
 | `VITE_STORAGE_URL` | Address of uploaded photos |
 | `VITE_GOOGLE_CLIENT_ID` | Shows "Continue with Google" once set |
