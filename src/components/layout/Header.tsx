@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router';
 import { Icon, type IconName } from '@/components/ui/Icon';
+import { useCart } from '@/features/cart/useCart';
 import { useCategories } from '@/features/catalog/queries';
 import { cx } from '@/lib/cx';
 
@@ -40,7 +41,7 @@ export function Header({ overHero = false }: { overHero?: boolean }) {
             <div className="flex justify-end lg:-mr-2.5 lg:gap-2">
               <IconLink to="/account" icon="user" label="Account" />
               <IconLink to="/account/favourites" icon="heart" label="Favourites" className="max-lg:hidden" />
-              <IconLink to="/cart" icon="bag" label="Cart" />
+              <CartLink />
             </div>
           </div>
           <nav aria-label="Main" className="hidden flex-wrap items-center justify-center gap-x-9 pb-3 lg:flex">
@@ -124,6 +125,17 @@ function IconLink({ to, icon, label, className, children }: { to: string; icon: 
       <Icon name={icon} />
       {children}
     </Link>
+  );
+}
+
+function CartLink() {
+  const { count } = useCart();
+  return (
+    <IconLink to="/cart" icon="bag" label={count > 0 ? `Cart, ${count} in it` : 'Cart'}>
+      {count > 0 && (
+        <span className="absolute top-0 right-0 min-w-5 bg-clay px-1 text-center text-[0.9375rem] leading-5 font-semibold text-white">{count}</span>
+      )}
+    </IconLink>
   );
 }
 
