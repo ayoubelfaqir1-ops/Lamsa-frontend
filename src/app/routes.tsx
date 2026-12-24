@@ -1,4 +1,4 @@
-import { createBrowserRouter } from 'react-router';
+import type { RouteObject } from 'react-router';
 import { ErrorPage, NotFound } from '@/components/layout/ErrorPage';
 import { RootLayout } from '@/components/layout/RootLayout';
 import { accountRoutes } from '@/features/account/routes';
@@ -9,7 +9,7 @@ import { catalogRoutes } from '@/features/catalog/routes';
 import { makerRoutes } from '@/features/makers/routes';
 import { studioRoutes } from '@/features/studio/routes';
 
-export const router = createBrowserRouter([
+export const routes: RouteObject[] = [
   {
     element: <RootLayout />,
     errorElement: <ErrorPage />,
@@ -26,4 +26,4 @@ export const router = createBrowserRouter([
   },
   // The workshop has its own menu, so it stays outside the shop's header and footer.
   { errorElement: <ErrorPage />, hydrateFallbackElement: <></>, children: studioRoutes },
-]);
+];
