@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import { ButtonLink } from '@/components/ui/Button';
+import { usePages } from '@/features/content/queries';
 
 const LINKS = [
   { to: '/shop', label: 'Shop' },
@@ -10,6 +11,8 @@ const LINKS = [
 ];
 
 export function Footer() {
+  const { data: pages = [] } = usePages();
+  const links = [...LINKS, ...pages.map((page) => ({ to: `/pages/${page.slug}`, label: page.title }))];
   return (
     <footer className="page-x bg-ink text-white">
       <div className="mx-auto max-w-page pt-12 pb-8 md:pt-20">
@@ -18,7 +21,7 @@ export function Footer() {
           <ButtonLink to="/auctions" look="outline-white">Browse live auctions</ButtonLink>
         </div>
         <nav aria-label="Footer" className="mt-9 grid grid-cols-2 gap-x-6 border-t border-mute pt-5 md:mt-12 md:grid-cols-4">
-          {LINKS.map((link) => (
+          {links.map((link) => (
             <Link key={link.to} to={link.to} className="flex min-h-11 items-center underline-offset-4 hover:underline">
               {link.label}
             </Link>
